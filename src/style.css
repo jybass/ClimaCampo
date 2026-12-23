@@ -612,16 +612,11 @@ th {
   background: var(--green);
   color: white;
 }
-.agGrid,
-.agMonths,
-.agForm {
+.agGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 12px;
   margin: 18px 0;
-}
-.agMonths {
-  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
 }
 article {
   background: #f2f7f3;
@@ -632,9 +627,6 @@ article {
 article h2,
 article small {
   margin: 6px 0;
-}
-.agMonths small {
-  justify-content: space-between;
 }
 .agLinks a {
   font-size: 14px;
@@ -688,9 +680,6 @@ hr {
   .agTabs button {
     padding: 10px 8px;
     font-size: 13px;
-  }
-  .agMonths article {
-    padding: 10px;
   }
   .box table th,
   .box table td {

@@ -1,130 +1,13 @@
 import { useState } from "react";
-import {
-  CloudLightning,
-  Leaf,
-  CalendarDays,
-  ShoppingBasket,
-  Droplets,
-} from "lucide-react";
+import { CloudLightning, Leaf, ShoppingBasket, Droplets } from "lucide-react";
 import { num, format, local } from "./data";
-import anual from "./zarc0.json";
-import outras from "./zarc1.json";
-const sections = [
-  "Preços",
-  "Plantio",
-  "Alertas",
-  "Pragas e doenças",
-  "Solo e irrigação",
-];
-const icons = [ShoppingBasket, CalendarDays, CloudLightning, Leaf, Droplets];
 import Market from "./Market";
-
-type Z = [
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  number[],
-];
-const data = [anual, outras];
-const months = "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split(" ");
-function Calendar() {
-  const [g, group] = useState(0),
-    [crop, set] = useState("Feijão"),
-    [index, pick] = useState(-1);
-  const rows = data[g].rows as Z[],
-    list = rows.filter((r) => r[0] === crop),
-    r = list[index];
-  return (
-    <>
-      <h2>Calendário de plantio · Passo Fundo</h2>
-      <p>
-        Zoneamento Agrícola de Risco Climático (ZARC) · MAPA · Consulta em
-        22/12/2026
-      </p>
-      <div className="agForm">
-        <label>
-          Base
-          <select
-            value={g}
-            onChange={(e) => {
-              const v = +e.target.value;
-              group(v);
-              set(String(data[v].rows[0][0]));
-              pick(-1);
-            }}
-          >
-            <option value={0}>Safra 2026/27</option>
-            <option value={1}>Perenes e hortaliças</option>
-          </select>
-        </label>
-        <label>
-          Cultura
-          <select
-            value={crop}
-            onChange={(e) => {
-              set(e.target.value);
-              pick(-1);
-            }}
-          >
-            {[...new Set(rows.map((r) => r[0]))].sort().map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <label>
-        Condições da lavoura · códigos do MAPA
-        <select value={index} onChange={(e) => pick(+e.target.value)}>
-          <option value={-1}>Escolha o manejo, ciclo e solo</option>
-          {list.map((a, j) => (
-            <option value={j} key={j}>
-              {a[4]} · Ciclo {a[1]} · Solo {a[2]}{" "}
-              {a[3] !== "Não se aplica" ? a[3] : ""} {a[5]} {a[6]}
-            </option>
-          ))}
-        </select>
-      </label>
-      {r && (
-        <>
-          <p>{r[7].replaceAll("_", " ")} · Risco por período do mês</p>
-          <div className="agMonths">
-            {months.map((m, i) => (
-              <article key={m}>
-                <b>{m}</b>
-                {r[8].slice(i * 3, i * 3 + 3).map((v, j) => (
-                  <small key={j}>
-                    {["1–10", "11–20", "21–fim"][j]}{" "}
-                    <strong>{v ? v + "%" : "—"}</strong>
-                  </small>
-                ))}
-              </article>
-            ))}
-          </div>
-          <p>
-            O traço indica período sem faixa publicada de 20%, 30% ou 40%. Não
-            significa risco zero.
-          </p>
-        </>
-      )}
-      <p>
-        Confira a portaria vigente, a cultivar e os códigos de solo e ciclo
-        antes de usar as datas.
-      </p>
-      <div className="agLinks">
-        <a href="https://www.plantiocerto.cnptia.embrapa.br/">Plantio Certo</a>
-        <a href={data[g].url}>Dados do MAPA · CSV grande</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/">
-          CC BY · Recorte municipal
-        </a>
-      </div>
-    </>
-  );
-}
+const sections = [
+  ["Preços", ShoppingBasket],
+  ["Alertas", CloudLightning],
+  ["Pragas e doenças", Leaf],
+  ["Solo e irrigação", Droplets],
+] as const;
 import credits from "./creditos.json";
 const fotos = import.meta.glob("./fotos/*", {
   eager: true,
@@ -288,9 +171,9 @@ export default function Campo({
   refPoint: number[];
   useData: (url: string, cycle: number) => any;
 }) {
-  const [i, set] = useState(0);
+  const [section, set] = useState<(typeof sections)[number][0]>("Preços");
   const { data, error } = useData(
-    i === 2 || i === 4
+    section === "Alertas" || section === "Solo e irrigação"
       ? "/api/forecast?lat=" + refPoint[0] + "&lon=" + refPoint[1]
       : "",
     cycle,
@@ -306,10 +189,9 @@ export default function Campo({
       <h1>Minha produção</h1>
       <p>Passo Fundo · Agricultura familiar</p>
       <div className="agTabs">
-        {sections.map((s, j) => {
-          const Icon = icons[j];
+        {sections.map(([s, Icon]) => {
           return (
-            <button key={s} aria-pressed={i === j} onClick={() => set(j)}>
+            <button key={s} aria-pressed={section === s} onClick={() => set(s)}>
               <Icon size={18} />
               {s}
             </button>
@@ -317,15 +199,13 @@ export default function Campo({
         })}
       </div>
       <div className="box">
-        {i === 0 ? (
+        {section === "Preços" ? (
           <Market />
-        ) : i === 1 ? (
-          <Calendar />
-        ) : i === 3 ? (
+        ) : section === "Pragas e doenças" ? (
           <Pests />
         ) : (
           <>
-            {i === 2 && (
+            {section === "Alertas" && (
               <>
                 <h2>Avisos meteorológicos oficiais</h2>
                 <p>
@@ -353,7 +233,7 @@ export default function Campo({
                 {(error || data.stale || d.time[0] !== local()) && (
                   <p className="warning">Previsão desatualizada</p>
                 )}
-                {i === 2 ? (
+                {section === "Alertas" ? (
                   <>
                     <p>
                       Sinal do modelo para os próximos sete dias. Consulte os

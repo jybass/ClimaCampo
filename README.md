@@ -71,7 +71,7 @@ A [versão pública](https://climacampo-passo-fundo.yuribasso1201.workers.dev) u
 
 A seção Minha produção inclui 11 fichas de nove culturas. As miniaturas originais do Wikimedia Commons estão em src/fotos. A autoria, licença e origem de cada imagem constam em src/creditos.json e em cada ficha. As fotos ilustram sintomas ou organismos, sem afirmar ocorrência na região.
 
-O calendário usa recortes do MAPA para o município 4314100. Os arquivos src/zarc0.json e src/zarc1.json preservam a URL e o nome da base. O script scripts/zarc.mjs grava atualizações em .dados para revisão antes da substituição manual. A seleção de preços vem do boletim da Ceasa/RS de 22/12/2026. Consulte as fontes ligadas em cada tela.
+A área Minha produção reúne preços, alertas, pragas e doenças, solo e irrigação. Consulte as fontes indicadas em cada tela.
 
 Teste sem credenciais com Node 24, npm ci, npm test e npm run build:cloud. Para testar o painel local com histórico, siga as etapas de importação acima. O teste node scripts/qa-campo.mjs verifica as abas da produção com o servidor local ativo.
 

@@ -94,3 +94,9 @@ python scripts/ceasa.py
 ### Seleção dos produtos
 
 Os 40 itens incluem variedades comerciais. A seleção considera a importância regional da horticultura e da fruticultura para a agricultura familiar, além da disponibilidade de cotações na Ceasa/RS de Porto Alegre. As referências são a [Radiografia da Agropecuária Gaúcha](https://www.agricultura.rs.gov.br/upload/arquivos/202308/30084432-ebook-rag-2023.pdf#page=30) e o [Painel do Agronegócio do RS](https://dee.rs.gov.br/upload/arquivos/202509/01080503-painel-do-agronegocio-do-rio-grande-do-sul-2025-3.pdf#page=51). Os boletins informam preços de atacado, sem identificar a origem familiar dos produtos. Três valores zerados indicam ausência de cotação para o painel.
+
+### Convite de avaliação
+
+O painel convida o produtor após 45 segundos com a página visível. A contagem reinicia após fechar o mapa e o convite espera a saída dos campos de edição. Fechar o convite pausa novas exibições por 24 horas. Abrir o formulário pelo menu ou pelo convite pausa a exibição por 30 dias, independentemente do envio. O navegador guarda apenas o prazo da pausa na chave climacampo:convite. O nome é opcional e só é informado no Google Forms. Preserve o anonimato de quem deixar o campo vazio e não publique respostas identificadas no repositório.
+
+Para testar o convite após a compilação, execute node scripts/qa-feedback.mjs com o Chrome instalado. O teste simula a passagem do tempo e intercepta as chamadas externas.

@@ -11,7 +11,7 @@ try {
   await page.goto("http://127.0.0.1:5173/");
   await page.waitForSelector(".week");
   const pop = page.waitForEvent("popup");
-  await page.getByText("Avaliar o painel").click();
+  await page.getByRole("navigation").getByText("Avaliar o painel").click();
   const survey = await pop;
   await survey
     .getByText("Enviar", { exact: true })
@@ -42,7 +42,7 @@ try {
   console.log(await page.locator(".leaflet-tile-loaded").count());
   let request = page.waitForRequest((r) => r.url().includes("/api/forecast?"));
   await page.locator(".map").click();
-  await page.locator("dialog .primary").click();
+  await page.locator("dialog[open] .primary").click();
   await page.waitForSelector(".week");
   const coord = JSON.parse(
     await page.evaluate(() => localStorage.getItem("area")),
@@ -63,4 +63,3 @@ try {
 } finally {
   await browser.close();
 }
-

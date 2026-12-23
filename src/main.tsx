@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Sunrise,
@@ -10,6 +10,7 @@ import {
   RadioTower,
   ArrowRight,
   MessageSquareText,
+  X,
   ChevronDown,
   History as Clock,
   House,
@@ -282,6 +283,17 @@ function saved() {
 import { Sprout } from "lucide-react";
 const Campo = lazy(() => import("./Campo"));
 function App() {
+  const evaluation = useRef<HTMLDialogElement>(null);
+  const quietUntil = useRef(0);
+  function postpone(days: number) {
+    quietUntil.current = Date.now() + days * 24 * hour;
+    try {
+      localStorage.setItem("climacampo:convite", String(quietUntil.current));
+    } catch {
+      // Sem armazenamento, a pausa vale apenas nesta página.
+    }
+    evaluation.current?.close();
+  }
   const [campo, setCampo] = useState(location.hash === "#producao");
   const [point, set] = useState(saved),
     [map, show] = useState(false),
@@ -291,6 +303,37 @@ function App() {
   const meta = useData(preview ? "" : "/dados/index.json", 0),
     live = useData("/api/live", cycle);
   const retry = () => tick((x) => x + 1);
+  useEffect(() => {
+    if (map || !form) return;
+    let seconds = 0;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      let until = quietUntil.current;
+      try {
+        until = Math.max(
+          until,
+          Number(localStorage.getItem("climacampo:convite")) || 0,
+        );
+      } catch {
+        // O navegador pode bloquear a leitura do armazenamento.
+      }
+      if (Date.now() < until) {
+        clearInterval(timer);
+        return;
+      }
+      if (
+        ++seconds < 45 ||
+        document.querySelector("dialog[open]") ||
+        document.activeElement?.matches(
+          "input,select,textarea,[contenteditable=true]",
+        )
+      )
+        return;
+      clearInterval(timer);
+      evaluation.current?.showModal();
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [map]);
   useEffect(() => {
     function route() {
       tab(location.hash === "#historico");
@@ -336,7 +379,13 @@ function App() {
             Minha produção
           </a>
           {form && (
-            <a className="outline" href={form} target="_blank" rel="noreferrer">
+            <a
+              className="outline"
+              href={form}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => postpone(30)}
+            >
               <MessageSquareText />
               Avaliar o painel
             </a>
@@ -417,6 +466,41 @@ function App() {
           Não constitui orientação agronômica.
         </p>
       </main>
+      <dialog
+        className="feedback"
+        ref={evaluation}
+        aria-labelledby="feedback-title"
+        aria-describedby="feedback-description"
+        onCancel={() => postpone(1)}
+      >
+        <div className="feedback-top">
+          <span>
+            <MessageSquareText size={20} /> Avaliação · 3 minutos
+          </span>
+          <button aria-label="Fechar convite" onClick={() => postpone(1)}>
+            <X size={20} />
+          </button>
+        </div>
+        <h2 id="feedback-title">O ClimaCampo ajudou você?</h2>
+        <p id="feedback-description">
+          Conte o que foi útil e o que podemos melhorar para o trabalho no
+          campo. No formulário, você pode informar seu nome ou deixar o campo em
+          branco para responder anonimamente.
+        </p>
+        <a
+          className="primary"
+          href={form}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => postpone(30)}
+        >
+          Avaliar o painel <ArrowRight size={18} />
+        </a>
+        <button className="later" onClick={() => postpone(1)}>
+          Agora não
+        </button>
+        <small>O Google Forms abre em outra aba.</small>
+      </dialog>
       {map && (
         <Suspense fallback={<p>Carregando mapa…</p>}>
           <MapDialog saved={point} done={save} close={() => show(false)} />

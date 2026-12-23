@@ -1,0 +1,17 @@
+node_modules/
+.dados/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+public/dados/
+*.log
+qa-*.png
+
+dist-cloud/
+*.docx
+*.pdf
+Entrega-AEII.md
+Solicitacao-INMET.md
+Plano-agricultura-familiar.md
+evidencias/

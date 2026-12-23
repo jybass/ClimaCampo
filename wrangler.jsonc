@@ -1,0 +1,11 @@
+{
+  "name": "climacampo-passo-fundo",
+  "main": "worker.ts",
+  "workers_dev": true,
+  "vars": { "INMET_ENABLED": "false" },
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./dist-cloud", "binding": "ASSETS" },
+  "triggers": { "crons": ["12 * * * *"] },
+  "kv_namespaces": [{ "binding": "CLIMA", "id": "a7745cd983324aa5a7a5e9ce6c5665b2" }],
+}
+

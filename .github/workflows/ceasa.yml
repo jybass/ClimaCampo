@@ -1,0 +1,31 @@
+name: Cotações Ceasa RS
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/ceasa.py', '.github/workflows/ceasa.yml']
+    branches: [main]
+permissions:
+  contents: write
+concurrency: ceasa
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf==6.21.4
+      - run: python scripts/test_ceasa.py
+      - run: python scripts/ceasa.py
+      - name: Publicar apenas cotações verificadas
+        run: |
+          git add src/ceasa.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza o histórico da Ceasa/RS"
+          git push origin HEAD:main

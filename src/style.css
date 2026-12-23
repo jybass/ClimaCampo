@@ -722,3 +722,39 @@ hr {
   display: inline;
   text-decoration: underline;
 }
+.market {
+  align-items: start;
+}
+.market summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 0;
+  border-top: 1px solid #c8d9cf;
+}
+.market .series {
+  max-height: 230px;
+  overflow: auto;
+}
+.market table {
+  width: 100%;
+  font-size: 14px;
+  min-width: 0;
+}
+.market td,
+.market th {
+  padding: 6px 2px;
+  text-align: left;
+}
+.market td:last-child,
+.market th:last-child {
+  text-align: right;
+}
+.market .change,
+.market .down {
+  font-weight: 700;
+  color: #125a49;
+  font-size: 14px;
+}
+.market .down {
+  color: #904813;
+}

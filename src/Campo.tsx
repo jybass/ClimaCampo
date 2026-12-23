@@ -17,80 +17,8 @@ const sections = [
   "Solo e irrigação",
 ];
 const icons = [ShoppingBasket, CalendarDays, CloudLightning, Leaf, Droplets];
-const prices: [string, string, number, number, number][] = [
-  ["Alface crespa", "dúzia", 12, 15, 25],
-  ["Abóbora", "kg", 2.5, 4, 4.5],
-  ["Abobrinha italiana", "kg", 1.5, 2, 2.35],
-  ["Beterraba", "kg", 5, 5, 6.5],
-  ["Cebola nacional", "kg", 5, 6, 6.5],
-  ["Cenoura", "kg", 3.5, 4, 4.5],
-  ["Laranja suco", "kg", 1.66, 1.94, 2.22],
-  ["Mandioca", "kg", 2, 2.5, 2.75],
-  ["Milho verde", "bandeja de 3", 2, 4, 4.5],
-  ["Morango", "kg", 25, 30, 35],
-  ["Pepino salada", "kg", 1.67, 2.22, 2.78],
-  ["Repolho verde", "kg", 1.39, 1.67, 2.22],
-  ["Tomate gaúcho", "kg", 7.5, 12.5, 12.5],
-  ["Tomate italiano", "kg", 6, 9.5, 13.18],
-  ["Tomate longa vida", "kg", 6, 9, 11],
-];
-const money = (n: number) =>
-  n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const clean = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-function Market() {
-  const [q, set] = useState("");
-  const matches = prices.filter((p) => clean(p[0]).includes(clean(q)));
-  return (
-    <>
-      <h2>Hortifruti no atacado</h2>
-      <p>Ceasa/RS · Porto Alegre · Boletim de 22/12/2026 às 15h59</p>
-      <p className="warning">
-        Referência de uma única data, sem atualização automática. O preço
-        recebido na propriedade pode ser diferente.
-      </p>
-      <label>
-        Buscar produto
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => set(e.target.value)}
-          placeholder="Ex. tomate"
-        />
-      </label>
-      <div className="agGrid">
-        {matches.map(([n, u, a, b, c]) => (
-          <article key={n}>
-            <b>{n}</b>
-            <h2>
-              {money(b)} <small>por {u}</small>
-            </h2>
-            <small>
-              Mais frequente · Faixa de {money(a)} a {money(c)}
-            </small>
-          </article>
-        ))}
-      </div>
-      {!matches.length && (
-        <p>Produto fora desta seleção. Consulte o boletim completo.</p>
-      )}
-      <div className="agLinks">
-        <a href="https://drive.google.com/file/d/1Es80K2g15K7TgItcXbhqoFn3njIfOqAa/view">
-          Boletim original
-        </a>
-        <a href="https://www.ceasa.rs.gov.br/cotacoes-de-precos">
-          Outras datas na Ceasa/RS
-        </a>
-        <a href="https://portaldeinformacoes.conab.gov.br/">
-          Grãos e leite na Conab
-        </a>
-      </div>
-    </>
-  );
-}
+import Market from "./Market";
+
 type Z = [
   string,
   string,

@@ -74,3 +74,19 @@ A seção Minha produção inclui 11 fichas de nove culturas. As miniaturas orig
 O calendário usa recortes do MAPA para o município 4314100. Os arquivos src/zarc0.json e src/zarc1.json preservam a URL e o nome da base. O script scripts/zarc.mjs grava atualizações em .dados para revisão antes da substituição manual. A seleção de preços vem do boletim da Ceasa/RS de 22/12/2026. Consulte as fontes ligadas em cada tela.
 
 Teste sem credenciais com Node 24, npm ci, npm test e npm run build:cloud. Para testar o painel local com histórico, siga as etapas de importação acima. O teste node scripts/qa-campo.mjs verifica as abas da produção com o servidor local ativo.
+
+## Cotações de Porto Alegre
+
+O [fluxo de coleta](https://github.com/jybass/ClimaCampo/actions/workflows/ceasa.yml) consulta os [boletins da Ceasa/RS](https://ceasa.rs.gov.br/cotacoes-de-precos) a cada hora, no minuto 37. O GitHub pode atrasar execuções. A publicação de novos preços depende da Ceasa. Em repositórios públicos inativos, confira se o agendamento continua habilitado.
+
+A rotina identifica os PDFs pelo mês, data e identificador. Nos dez primeiros dias do mês também verifica o anterior. Um PDF substituído mantendo o mesmo identificador requer reimportação manual. O arquivo src/ceasa.json guarda mínimo, mais frequente e máximo em centavos. Os índices seguem a ordem de PRODUCTS em scripts/ceasa.py e dos nomes em src/Market.tsx. Preserve essa ordem. O histórico começa em dezembro de 2026 e pode ter lacunas.
+
+O painel consulta o JSON público ao abrir Preços e a cada hora. Se a consulta falhar, mantém a última cópia carregada ou os dados incluídos na compilação. A variação percentual compara os dois últimos preços mais frequentes disponíveis para o mesmo produto e unidade. Cada data no histórico leva ao PDF original.
+
+Para reproduzir em Python 3.12 em ambiente virtual, execute na raiz do projeto
+
+~~~sh
+python -m pip install pypdf==6.21.4
+python scripts/test_ceasa.py
+python scripts/ceasa.py
+~~~

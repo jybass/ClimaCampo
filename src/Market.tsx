@@ -35,7 +35,7 @@ export default function Market() {
     async function update() {
       try {
         const response = await fetch(
-          "https://raw.githubusercontent.com/jybass/ClimaCampo/main/src/ceasa.json",
+          "https://raw.githubusercontent.com/jybass/ClimaCampo/refs/heads/main/src/ceasa.json",
           {
             signal: AbortSignal.timeout(15000),
             cache: "no-cache",

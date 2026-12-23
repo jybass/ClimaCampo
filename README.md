@@ -100,3 +100,9 @@ Os 40 itens incluem variedades comerciais. A seleção considera a importância 
 O painel convida o produtor após 45 segundos com a página visível. A contagem reinicia após fechar o mapa e o convite espera a saída dos campos de edição. Fechar o convite pausa novas exibições por 24 horas. Abrir o formulário pelo menu ou pelo convite pausa a exibição por 30 dias, independentemente do envio. O navegador guarda apenas o prazo da pausa na chave climacampo:convite. O nome é opcional e só é informado no Google Forms. Preserve o anonimato de quem deixar o campo vazio e não publique respostas identificadas no repositório.
 
 Para testar o convite após a compilação, execute node scripts/qa-feedback.mjs com o Chrome instalado. O teste simula a passagem do tempo e intercepta as chamadas externas.
+
+### Guia de pragas e doenças
+
+Na aba Preços, cada produto tem um atalho para a ficha da cultura. O guia reúne duas doenças de referência por item comercial, com sinais para observação e links técnicos. Culturas afins e variedades podem compartilhar fichas. A seleção não mede incidência local. A confirmação depende de assistência técnica. As fotos disponíveis mantêm seus créditos e ilustram apenas os casos indicados.
+
+Ao editar o catálogo, vincule a chave do produto em `src/doencas.json`. Execute `npm test` para conferir a cobertura e, após `npm run build:cloud`, use `node scripts/qa-culturas.mjs` com o Chrome instalado para testar navegação, filtros, fotos e largura da tela.

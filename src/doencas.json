@@ -1,0 +1,452 @@
+[
+  {
+    "products": ["Alface Crespa DZ"],
+    "diseases": [
+      {
+        "name": "Míldio",
+        "signs": "Áreas amareladas entre as nervuras e uma camada branca no verso das folhas."
+      },
+      {
+        "name": "Murcha de fusário",
+        "signs": "As folhas mais velhas amarelam e murcham. Os vasos na base da planta podem escurecer."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1162770/1/Alface-Doencas-Cap12-2023.pdf"
+    ]
+  },
+  {
+    "products": [
+      "Abobora KG",
+      "Abobrinha Italiana KG",
+      "Pepino Salada KG",
+      "Moranga Cabotia KG",
+      "Melancia KG",
+      "Melao Comum (Gaucho) KG"
+    ],
+    "diseases": [
+      {
+        "name": "Oídio",
+        "signs": "Manchas brancas com aspecto de farinha se espalham pelas folhas e pelos talos."
+      },
+      {
+        "name": "Míldio",
+        "signs": "Manchas amarelas entre as nervuras escurecem e podem apresentar uma penugem acinzentada no verso da folha."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/957546/1/ct121.pdf"
+    ]
+  },
+  {
+    "products": ["Beterraba KG"],
+    "diseases": [
+      {
+        "name": "Cercosporiose",
+        "signs": "Pintas arredondadas com centro claro e margem avermelhada aparecem primeiro nas folhas mais velhas."
+      },
+      {
+        "name": "Tombamento de mudas",
+        "signs": "O caule afina e escurece junto ao solo. As mudas podem cair em grupos."
+      }
+    ],
+    "sources": [
+      "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/48016/1/Andre-May-Boletim-Tec-IAC.pdf",
+      "https://ppgfito.ufersa.edu.br/wp-content/uploads/sites/45/2015/02/Livro-Manual-de-Fitopatologia-vol.2.pdf"
+    ]
+  },
+  {
+    "products": ["Cebola Nacional KG"],
+    "diseases": [
+      {
+        "name": "Míldio",
+        "signs": "Áreas alongadas e claras nas folhas podem apresentar uma camada cinza-violeta nas manhãs úmidas."
+      },
+      {
+        "name": "Mancha-púrpura",
+        "signs": "Pontos esbranquiçados aumentam e ficam arroxeados, às vezes cercados por anéis."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/957550/1/ct120.pdf"
+    ]
+  },
+  {
+    "products": ["Cenoura KG"],
+    "diseases": [
+      {
+        "name": "Queima das folhas",
+        "signs": "As pontas e bordas dos folíolos escurecem. Quando as lesões se juntam, a folha parece queimada."
+      },
+      {
+        "name": "Nematoides das galhas",
+        "signs": "Raízes ramificadas e com pequenos engrossamentos podem acompanhar o crescimento desigual do canteiro."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/957546/1/ct121.pdf",
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/101146/1/Aculturadacenoura.pdf"
+    ]
+  },
+  {
+    "products": ["Laranja Suco KG", "Limao Taiti KG", "Tangerina Outras KG"],
+    "diseases": [
+      {
+        "name": "Cancro cítrico",
+        "signs": "Lesões salientes e ásperas podem aparecer nos dois lados da folha, muitas vezes com um halo amarelo, e na casca dos frutos."
+      },
+      {
+        "name": "Gomose",
+        "signs": "A casca perto do solo escurece e pode rachar ou liberar goma. Observe também se a copa perdeu folhas."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/119224/1/500perguntascitros.pdf"
+    ]
+  },
+  {
+    "products": ["Mandioca KG"],
+    "diseases": [
+      {
+        "name": "Bacteriose",
+        "signs": "Folhas com manchas angulares de aparência molhada podem murchar. Ramos jovens podem secar a partir da ponta."
+      },
+      {
+        "name": "Podridão das raízes",
+        "signs": "Plantas enfraquecidas ou murchas podem ter raízes com áreas escuras, secas ou amolecidas."
+      }
+    ],
+    "sources": [
+      "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/94167/1/Cartilha-Mandioca-2013.pdf",
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1155717/1/Praticas-para-producao-de-mandioca.Cartilha.2023.pdf"
+    ]
+  },
+  {
+    "products": ["Milho Verde(3UN) BDJ"],
+    "diseases": [
+      {
+        "name": "Mancha-branca",
+        "signs": "Pintas inicialmente úmidas ficam claras, com centro esbranquiçado e contorno mais escuro."
+      },
+      {
+        "name": "Ferrugem-comum",
+        "signs": "Pequenas elevações de cor castanho-avermelhada aparecem nas duas faces das folhas."
+      }
+    ],
+    "sources": [
+      "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/107246/1/Doencas-do-milho.pdf"
+    ]
+  },
+  {
+    "products": ["Morango KG"],
+    "diseases": [
+      {
+        "name": "Antracnose",
+        "signs": "Frutos podem apresentar manchas escuras afundadas. Flores e hastes também podem escurecer."
+      },
+      {
+        "name": "Mofo-cinzento",
+        "signs": "Flores ou frutos amolecem e ficam cobertos por uma camada cinza de aspecto felpudo."
+      }
+    ],
+    "sources": ["https://www.cnpuv.embrapa.br/uzum/morango/antracnose.html"]
+  },
+  {
+    "products": [
+      "Repolho Verde KG",
+      "Brocolis DZ",
+      "Couve Flor DZ",
+      "Couve Manteiga DZ"
+    ],
+    "diseases": [
+      {
+        "name": "Podridão-negra",
+        "signs": "Áreas amarelas em forma de V avançam da borda da folha para o centro. As nervuras afetadas escurecem."
+      },
+      {
+        "name": "Alternariose",
+        "signs": "Manchas marrons ou pretas com círculos concêntricos e, às vezes, uma borda amarelada."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/957550/1/ct120.pdf",
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1138623/1/CT-176-30dez2021.pdf"
+    ]
+  },
+  {
+    "products": [
+      "Tomate Gaucho KG",
+      "Tomate Italiano KG",
+      "Tomate Longa Vida KG"
+    ],
+    "diseases": [
+      {
+        "name": "Requeima",
+        "signs": "Manchas irregulares parecem encharcadas e escurecem rapidamente. Em tempo úmido, pode surgir uma borda branca no verso da folha."
+      },
+      {
+        "name": "Pinta-preta",
+        "signs": "Lesões castanhas com anéis semelhantes a um alvo surgem principalmente nas folhas mais velhas."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/957546/1/ct121.pdf"
+    ]
+  },
+  {
+    "products": ["Batata Branca KG"],
+    "diseases": [
+      {
+        "name": "Requeima",
+        "signs": "Áreas irregulares escurecem nas folhas. Em ambiente úmido, pode surgir crescimento branco nas margens das lesões."
+      },
+      {
+        "name": "Pinta-preta",
+        "signs": "Nas folhas inferiores, procure manchas escuras com anéis concêntricos e amarelecimento ao redor."
+      }
+    ],
+    "sources": ["https://www.embrapa.br/web/hortalicas/batata/doencas"]
+  },
+  {
+    "products": ["Batata Doce KG"],
+    "diseases": [
+      {
+        "name": "Mal-do-pé",
+        "signs": "Uma lesão escura junto ao solo pode envolver a haste. As ramas amarelam e murcham."
+      },
+      {
+        "name": "Podridão-negra",
+        "signs": "Áreas escuras, firmes e levemente afundadas aparecem nas raízes e podem aumentar após a colheita."
+      }
+    ],
+    "sources": [
+      "https://www.embrapa.br/en/web/hortalicas/batata-doce/doencas-causadas-por-fungos"
+    ]
+  },
+  {
+    "products": ["Alho Nacional KG"],
+    "diseases": [
+      {
+        "name": "Ferrugem",
+        "signs": "Pequenos pontos evoluem para elevações alaranjadas que podem ficar escuras com o tempo."
+      },
+      {
+        "name": "Mancha-púrpura",
+        "signs": "Lesões alongadas tornam-se arroxeadas e podem levar à seca das pontas das folhas."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/957550/1/ct120.pdf"
+    ]
+  },
+  {
+    "products": ["Pimentao Verde KG"],
+    "diseases": [
+      {
+        "name": "Antracnose",
+        "signs": "Nos frutos, manchas circulares afundadas podem apresentar pequenos pontos ou massas de cor salmão."
+      },
+      {
+        "name": "Mancha-bacteriana",
+        "signs": "Pequenas manchas úmidas nas folhas escurecem. Nos frutos, podem aparecer lesões ásperas e elevadas."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/957546/1/ct121.pdf"
+    ]
+  },
+  {
+    "products": ["Berinjela KG"],
+    "diseases": [
+      {
+        "name": "Murcha de verticílio",
+        "signs": "O amarelecimento e a murcha podem começar em apenas um lado da folha ou da planta."
+      },
+      {
+        "name": "Murcha-bacteriana",
+        "signs": "A planta pode murchar rapidamente mesmo com as folhas verdes e o solo úmido."
+      }
+    ],
+    "sources": ["https://www.embrapa.br/web/hortalicas/berinjela/doencas"]
+  },
+  {
+    "products": ["Vagem KG"],
+    "diseases": [
+      {
+        "name": "Antracnose",
+        "signs": "Observe as nervuras no verso da folha e as vagens. Podem surgir áreas escuras e afundadas com borda marcada."
+      },
+      {
+        "name": "Mancha-angular",
+        "signs": "Manchas castanhas delimitadas pelas nervuras formam pequenos polígonos. As folhas podem cair cedo."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1011664/1/500-perguntas-feijao.pdf"
+    ]
+  },
+  {
+    "products": ["Chuchu KG"],
+    "diseases": [
+      {
+        "name": "Oídio",
+        "signs": "Uma camada branca semelhante a pó cobre partes da folha. Com o avanço, as áreas afetadas secam."
+      },
+      {
+        "name": "Antracnose",
+        "signs": "As folhas podem apresentar manchas escuras e os frutos, feridas arredondadas e afundadas."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/781204/1/Circular-Tecnica-60.pdf"
+    ]
+  },
+  {
+    "products": ["Rucula DZ", "Rabanete KG"],
+    "diseases": [
+      {
+        "name": "Ferrugem-branca",
+        "signs": "Pontos claros na face superior correspondem a pequenas bolsas brancas salientes no verso."
+      },
+      {
+        "name": "Alternariose",
+        "signs": "Manchas escuras circulares podem formar anéis e se unir, secando partes da folha."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1138623/1/CT-176-30dez2021.pdf"
+    ]
+  },
+  {
+    "products": ["Espinafre DZ"],
+    "diseases": [
+      {
+        "name": "Cercosporiose",
+        "signs": "No espinafre-da-nova-zelândia, observe manchas arredondadas castanhas, com centro acinzentado."
+      },
+      {
+        "name": "Nematoides das galhas",
+        "signs": "No espinafre-da-nova-zelândia, observe engrossamentos nas raízes e plantas menores em trechos do canteiro. A suscetibilidade varia conforme a espécie de nematoide."
+      }
+    ],
+    "sources": [
+      "https://www.sica.bio.br/guiabiologico/busca_culturas_resultado_ok.php?Id=248&Vlt=3",
+      "https://repositorio.unb.br/bitstream/10482/17143/1/2014_MarinaDechechiGomesCarneiro.pdf#page=26"
+    ]
+  },
+  {
+    "products": ["Tempero Verde DZ"],
+    "diseases": [
+      {
+        "name": "Septoriose da salsa",
+        "signs": "Na salsa, manchas pequenas e claras com bordas castanhas podem apresentar pontinhos pretos no centro."
+      },
+      {
+        "name": "Ferrugem da cebolinha",
+        "signs": "Na cebolinha, procure elevações amarelo-alaranjadas ao longo das folhas. As pontas podem secar."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1106556/1/CT165366471LE.pdf",
+      "https://ppgfito.ufersa.edu.br/wp-content/uploads/sites/45/2015/02/Livro-Manual-de-Fitopatologia-vol.2.pdf"
+    ]
+  },
+  {
+    "products": ["Banana Caturra / Nanica KG"],
+    "diseases": [
+      {
+        "name": "Sigatoka",
+        "signs": "Pequenas estrias paralelas às nervuras se alargam e formam manchas escuras com centro seco."
+      },
+      {
+        "name": "Mal-do-panamá",
+        "signs": "Folhas mais velhas amarelam, dobram e ficam penduradas ao redor da planta."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/901837/1/CT53Doencasbananeira.pdf"
+    ]
+  },
+  {
+    "products": ["Maca Gala Nacional KG"],
+    "diseases": [
+      {
+        "name": "Mancha foliar da Gala",
+        "signs": "Pequenas manchas avermelhadas ou arroxeadas aumentam. Folhas amarelam e podem cair antes da época."
+      },
+      {
+        "name": "Sarna da macieira",
+        "signs": "Manchas verde-oliva com textura aveludada nas folhas. Nos frutos podem aparecer crostas escuras e rachaduras."
+      }
+    ],
+    "sources": [
+      "https://ciram.epagri.sc.gov.br/Fito_Maca/descricao_mancha_gala.jsp",
+      "https://ppgfito.ufersa.edu.br/wp-content/uploads/sites/45/2015/02/Livro-Manual-de-Fitopatologia-vol.2.pdf"
+    ]
+  },
+  {
+    "products": ["Pessego Nacional KG"],
+    "diseases": [
+      {
+        "name": "Podridão-parda",
+        "signs": "Flores secam e frutos desenvolvem áreas marrons com tufos claros. Alguns frutos secam e ficam presos aos ramos."
+      },
+      {
+        "name": "Ferrugem",
+        "signs": "Pontuações amarelas na face superior da folha correspondem a pequenas elevações cor de ferrugem no verso."
+      }
+    ],
+    "sources": [
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/541434/1/cir061.pdf"
+    ]
+  },
+  {
+    "products": ["Uva Comum de Mesa KG"],
+    "diseases": [
+      {
+        "name": "Míldio",
+        "signs": "Manchas com aspecto de óleo na folha e crescimento branco no verso em períodos úmidos. Os cachos também podem escurecer."
+      },
+      {
+        "name": "Antracnose",
+        "signs": "Lesões com centro acinzentado e bordas escuras aparecem nas bagas. Nos ramos novos, podem formar pequenas depressões."
+      }
+    ],
+    "sources": [
+      "https://www.atermaisdigital.cnptia.embrapa.br/web/uva-de-mesa/doencas",
+      "https://www.cnpuv.embrapa.br/uzum/uva/mildio.html"
+    ]
+  },
+  {
+    "products": ["Ameixa Nacional KG"],
+    "diseases": [
+      {
+        "name": "Podridão-parda",
+        "signs": "O fruto apresenta manchas marrons que se espalham e podem formar tufos claros na superfície."
+      },
+      {
+        "name": "Ferrugem",
+        "signs": "Pontos amarelos nas folhas e pequenas elevações castanhas no verso podem preceder a queda precoce das folhas."
+      }
+    ],
+    "sources": [
+      "https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/ameixa/pre-producao/doencas/fungos"
+    ]
+  },
+  {
+    "products": ["Abacate Comum KG"],
+    "diseases": [
+      {
+        "name": "Antracnose",
+        "signs": "Manchas escuras e afundadas ficam mais evidentes à medida que o abacate amadurece."
+      },
+      {
+        "name": "Podridão das raízes",
+        "signs": "A copa fica rala, as folhas perdem a cor e as raízes finas podem ficar escuras e quebradiças."
+      }
+    ],
+    "sources": [
+      "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/183134/1/Frupex-Abacate-para-Exportacao-Aspectos-Tecnicos-da-Producao-2-Ed-1995.pdf"
+    ]
+  }
+]

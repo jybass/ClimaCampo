@@ -125,37 +125,191 @@ function Foto({ id }: { id: number }) {
     </figure>
   );
 }
-function Pests() {
-  const [crop, set] = useState("Todas");
+import products from "./produtos.json";
+import guides from "./doencas.json";
+
+const normalize = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replaceAll("-", " ");
+const crops = products
+  .map((p) => {
+    const guide = guides.find((g) => g.products.includes(p.key));
+    const family = p.name.startsWith("Tomate ")
+      ? "Tomate"
+      : ["Laranja Suco KG", "Limao Taiti KG", "Tangerina Outras KG"].includes(
+            p.key,
+          )
+        ? "Citros"
+        : p.key === "Vagem KG"
+          ? "Feijão"
+          : p.key === "Batata Doce KG"
+            ? "Batata-doce"
+            : p.name.split(" ")[0];
+    return { ...p, guide, family };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+function Pests({ initial }: { initial: string }) {
+  const [key, select] = useState(initial);
+  const [q, search] = useState("");
+  const chosen = crops.find((c) => c.key === key);
+  const visible = crops.filter((c) =>
+    normalize(
+      [
+        c.name,
+        c.family,
+        c.key === "Mandioca KG" ? "aipim" : "",
+        c.key === "Tempero Verde DZ" ? "salsa cebolinha" : "",
+        ...(c.guide?.diseases.map((d) => d.name) ?? []),
+        ...fichas.filter((f) => f[0] === c.family).map((f) => f[1]),
+      ].join(" "),
+    ).includes(normalize(q.trim())),
+  );
+  const photos = fichas
+    .map((f, id) => ({ f, id }))
+    .filter(({ f }) => !key || f[0] === (chosen?.family ?? key));
+  const guide = chosen?.guide;
   return (
     <>
-      <h2>Guia de observação da lavoura</h2>
+      <h2>Pragas e doenças por cultura</h2>
       <p>
-        Os sinais podem ter várias causas. Estas fichas não confirmam surtos em
-        Passo Fundo. Fotografe a planta e procure assistência técnica para
-        confirmar a causa.
+        Use os sinais para orientar a observação. Eles podem ter outras causas e
+        não confirmam surtos em Passo Fundo. Fotografe a planta e consulte a
+        assistência técnica para confirmar o diagnóstico.
       </p>
       <label>
         Cultura
-        <select value={crop} onChange={(e) => set(e.target.value)}>
-          {["Todas", ...new Set(fichas.map((f) => f[0]))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
+        <select
+          value={key}
+          onChange={(e) => {
+            select(e.target.value);
+            search("");
+          }}
+        >
+          <option value="">Todas as culturas</option>
+          <optgroup label="Produtos da aba Preços">
+            {crops.map((c) => (
+              <option key={c.key} value={c.key}>
+                {c.name}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Outras culturas">
+            <option>Feijão</option>
+            <option>Trigo</option>
+          </optgroup>
         </select>
       </label>
-      <div className="agGrid">
-        {fichas
-          .filter((f) => crop === "Todas" || crop === f[0])
-          .map(([c, n, t, i]) => (
-            <article key={n}>
-              <small>{c}</small>
-              <h2>{n}</h2>
-              <Foto id={fichas.findIndex((f) => f[1] === n)} />
-              <p>{t}</p>
-              <a href={links[i]}>Consultar a Embrapa ↗</a>
-            </article>
-          ))}
-      </div>
+      {!key && (
+        <>
+          <label>
+            Buscar produto, praga ou doença
+            <input
+              type="search"
+              placeholder="Ex. aipim, tomate, míldio"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <p className="hint" aria-live="polite">
+            {visible.length} de {crops.length} produtos da aba Preços
+          </p>
+          <div className="cropList">
+            {visible.map((c) => (
+              <button
+                key={c.key}
+                onClick={() => {
+                  select(c.key);
+                  document
+                    .getElementById("cropGuide")
+                    ?.scrollIntoView({ block: "start" });
+                }}
+              >
+                <strong>{c.name}</strong>
+                <span>{c.guide?.diseases.map((d) => d.name).join(" · ")}</span>
+              </button>
+            ))}
+          </div>
+          {!visible.length && (
+            <p>
+              Nenhum produto encontrado. Confira o nome ou escolha uma cultura
+              na lista.
+            </p>
+          )}
+        </>
+      )}
+      {key && (
+        <button className="allCrops" onClick={() => select("")}>
+          ← Voltar à lista de culturas
+        </button>
+      )}
+      {chosen && guide && (
+        <>
+          <h3>Doenças de {chosen.name.toLocaleLowerCase("pt-BR")}</h3>
+          {chosen.key === "Tempero Verde DZ" && (
+            <p>
+              Confira qual erva faz parte do seu maço. As orientações abaixo se
+              aplicam à salsa e à cebolinha.
+            </p>
+          )}
+          {chosen.key === "Espinafre DZ" && (
+            <p>
+              Estas orientações se aplicam ao espinafre-da-nova-zelândia
+              (Tetragonia tetragonioides).
+            </p>
+          )}
+          <div className="agGrid">
+            {guide.diseases.map((d) => {
+              const photo = photos.find((x) => x.f[1] === d.name);
+              return (
+                <article key={d.name}>
+                  <h2>{d.name}</h2>
+                  {photo && <Foto id={photo.id} />}
+                  <p>{d.signs}</p>
+                </article>
+              );
+            })}
+          </div>
+          <div className="agLinks">
+            {guide.sources.map((url, i) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer">
+                Referência {i + 1} ·{" "}
+                {new URL(url).hostname.replace(/^www\./, "")} ↗
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+      {(!q || key) &&
+        photos.some(
+          ({ f }) => !guide?.diseases.some((d) => d.name === f[1]),
+        ) && (
+          <>
+            <h3>
+              {guide
+                ? "Pragas para observar"
+                : "Guia ilustrado de pragas e doenças"}
+            </h3>
+            <div className="agGrid">
+              {photos
+                .filter(
+                  ({ f }) => !guide?.diseases.some((d) => d.name === f[1]),
+                )
+                .map(({ f: [c, n, t, i], id }) => (
+                  <article key={id}>
+                    <small>{c}</small>
+                    <h2>{n}</h2>
+                    <Foto id={id} />
+                    <p>{t}</p>
+                    <a href={links[i]}>Consultar a Embrapa ↗</a>
+                  </article>
+                ))}
+            </div>
+          </>
+        )}
     </>
   );
 }
@@ -170,6 +324,7 @@ export default function Campo({
   refPoint: number[];
   useData: (url: string, cycle: number) => any;
 }) {
+  const [crop, setCrop] = useState("");
   const [section, set] = useState<(typeof sections)[number][0]>("Preços");
   const { data, error } = useData(
     section === "Solo e irrigação"
@@ -183,10 +338,17 @@ export default function Campo({
     <section>
       <h1>Minha produção</h1>
       <p>Passo Fundo · Agricultura familiar</p>
-      <div className="agTabs">
+      <div className="agTabs" id="cropGuide">
         {sections.map(([s, Icon]) => {
           return (
-            <button key={s} aria-pressed={section === s} onClick={() => set(s)}>
+            <button
+              key={s}
+              aria-pressed={section === s}
+              onClick={() => {
+                setCrop("");
+                set(s);
+              }}
+            >
               <Icon size={18} />
               {s}
             </button>
@@ -195,9 +357,17 @@ export default function Campo({
       </div>
       <div className="box">
         {section === "Preços" ? (
-          <Market />
+          <Market
+            openGuide={(key) => {
+              setCrop(key);
+              set("Pragas e doenças");
+              document
+                .getElementById("cropGuide")
+                ?.scrollIntoView({ block: "start" });
+            }}
+          />
         ) : section === "Pragas e doenças" ? (
-          <Pests />
+          <Pests key={crop} initial={crop} />
         ) : (
           <>
             <p>

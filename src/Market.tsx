@@ -26,7 +26,11 @@ function delta(value: number, prev?: Row, index = 0) {
     date(prev.date)
   );
 }
-export default function Market() {
+export default function Market({
+  openGuide,
+}: {
+  openGuide: (key: string) => void;
+}) {
   const [rows, setRows] = useState<Row[]>(seed as Row[]);
   const [q, setQ] = useState("");
   const [failed, setFailed] = useState(false);
@@ -135,8 +139,21 @@ export default function Market() {
       <div className="agGrid market">
         {matches.map(({ name, i, unit }) => {
           const list = rows.filter((r) => r.prices[i]);
+          const shortcut = (
+            <button
+              className="cropLink"
+              onClick={() => openGuide(products[i].key)}
+              aria-label={"Ver pragas e doenças de " + name}
+            >
+              Pragas e doenças →
+            </button>
+          );
           if (!list.length)
-            return <article key={name}>{name} · Sem cotação</article>;
+            return (
+              <article key={name}>
+                {name} · Sem cotação{shortcut}
+              </article>
+            );
           const current = list[0],
             [low, value, high] = current.prices[i],
             prev = list[1];
@@ -182,6 +199,7 @@ export default function Market() {
                   </table>
                 </div>
               </details>
+              {shortcut}
             </article>
           );
         })}

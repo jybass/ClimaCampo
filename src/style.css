@@ -894,3 +894,36 @@ dialog.feedback {
     width: 100%;
   }
 }
+#cropGuide {
+  scroll-margin-top: 92px;
+}
+.cropList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.cropList button {
+  display: grid;
+  justify-content: stretch;
+  text-align: left;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f2f7f3;
+  border: 1px solid var(--line);
+}
+.cropList button:hover {
+  background: #e2f1e9;
+  border-color: var(--green);
+}
+.cropList span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.cropLink,
+.allCrops {
+  min-height: 40px;
+  font-size: 14px;
+}

@@ -58,3 +58,19 @@ test("Falha das fontes preserva o último registro armazenado", async () => {
     global.fetch = original;
   }
 });
+import catalog from "../src/produtos.json" with { type: "json" };
+import guides from "../src/doencas.json" with { type: "json" };
+test("Cada item de Preços tem uma ficha de doenças com fontes e sinais", () => {
+  assert.deepEqual(
+    guides.flatMap((g) => g.products).sort(),
+    catalog.map((p) => p.key).sort(),
+  );
+  for (const g of guides) {
+    assert(new Set(g.diseases.map((d) => d.name)).size >= 2);
+    assert(g.diseases.every((d) => d.signs.trim().length > 30));
+    assert(
+      g.sources.length &&
+        g.sources.every((s) => new URL(s).protocol === "https:"),
+    );
+  }
+});

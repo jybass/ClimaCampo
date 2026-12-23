@@ -79,7 +79,7 @@ Teste sem credenciais com Node 24, npm ci, npm test e npm run build:cloud. Para 
 
 O [fluxo de coleta](https://github.com/jybass/ClimaCampo/actions/workflows/ceasa.yml) consulta os [boletins da Ceasa/RS](https://ceasa.rs.gov.br/cotacoes-de-precos) a cada hora, no minuto 37. O GitHub pode atrasar execuções. A publicação de novos preços depende da Ceasa. Em repositórios públicos inativos, confira se o agendamento continua habilitado.
 
-A rotina identifica os PDFs pelo mês, data e identificador. Nos dez primeiros dias do mês também verifica o anterior. Um PDF substituído mantendo o mesmo identificador requer reimportação manual. O arquivo src/ceasa.json guarda mínimo, mais frequente e máximo em centavos. Os índices seguem a ordem de PRODUCTS em scripts/ceasa.py e dos nomes em src/Market.tsx. Preserve essa ordem. O histórico começa em dezembro de 2026 e pode ter lacunas.
+A rotina identifica os PDFs pelo mês, data e identificador. Nos dez primeiros dias do mês também verifica o anterior. Um PDF substituído mantendo o mesmo identificador requer reimportação manual. O arquivo src/ceasa.json guarda mínimo, mais frequente e máximo em centavos. Os índices seguem a ordem do catálogo compartilhado src/produtos.json. Preserve essa ordem. O histórico começa em dezembro de 2026 e pode ter lacunas.
 
 O painel consulta o JSON público ao abrir Preços e a cada hora. Se a consulta falhar, mantém a última cópia carregada ou os dados incluídos na compilação. A variação percentual compara os dois últimos preços mais frequentes disponíveis para o mesmo produto e unidade. Cada data no histórico leva ao PDF original.
 
@@ -90,3 +90,7 @@ python -m pip install pypdf==6.21.4
 python scripts/test_ceasa.py
 python scripts/ceasa.py
 ~~~
+
+### Seleção dos produtos
+
+Os 40 itens incluem variedades comerciais. A seleção considera a importância regional da horticultura e da fruticultura para a agricultura familiar, além da disponibilidade de cotações na Ceasa/RS de Porto Alegre. As referências são a [Radiografia da Agropecuária Gaúcha](https://www.agricultura.rs.gov.br/upload/arquivos/202308/30084432-ebook-rag-2023.pdf#page=30) e o [Painel do Agronegócio do RS](https://dee.rs.gov.br/upload/arquivos/202509/01080503-painel-do-agronegocio-do-rio-grande-do-sul-2025-3.pdf#page=51). Os boletins informam preços de atacado, sem identificar a origem familiar dos produtos. Três valores zerados indicam ausência de cotação para o painel.

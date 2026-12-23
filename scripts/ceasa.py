@@ -10,10 +10,7 @@ from pypdf import PdfReader
 
 FILE = Path("src/ceasa.json")
 MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
-PRODUCTS = ["Alface Crespa DZ", "Abobora KG", "Abobrinha Italiana KG", "Beterraba KG",
-            "Cebola Nacional KG", "Cenoura KG", "Laranja Suco KG", "Mandioca KG",
-            "Milho Verde(3UN) BDJ", "Morango KG", "Pepino Salada KG", "Repolho Verde KG",
-            "Tomate Gaucho KG", "Tomate Italiano KG", "Tomate Longa Vida KG"]
+PRODUCTS = [item["key"] for item in json.loads(Path("src/produtos.json").read_text(encoding="utf8"))]
 
 
 def get(url):
@@ -55,10 +52,12 @@ def parse(text, day):
         if len(fields) != 3 or not all(re.fullmatch(r"\d{1,5}[.,]\d\d", f.strip()) for f in fields):
             raise ValueError(line)
         low, usual, high = [int(re.sub(r"\D", "", f)) for f in reversed(fields)]
+        if low == usual == high == 0:
+            continue
         if not 0 < low <= usual <= high or idx in prices:
             raise ValueError(line)
         prices[idx] = [low, usual, high]
-    if len(prices) < 12:
+    if len(prices) < 30:
         raise ValueError("Poucos produtos reconhecidos")
     return prices
 

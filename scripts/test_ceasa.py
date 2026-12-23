@@ -9,6 +9,14 @@ PDF = "22/12/2026 CEASA/RS - PORTO ALEGRE MAX MAIS FREQUENTE MÍNIMO\n" + "\n".j
 
 
 class TestCeasa(unittest.TestCase):
+    def test_missing_price(self):
+        no_quote = PDF.replace("12.50 R$ 12.50 R$ 7.50", "0.00 R$ 0.00 R$ 0.00", 1)
+        self.assertNotIn("0", parse(no_quote, DAY))
+
+    def test_catalog(self):
+        self.assertGreaterEqual(len(set(PRODUCTS)), 30)
+        self.assertEqual(len(PRODUCTS), len(set(PRODUCTS)))
+
     def test_order(self):
         self.assertEqual(parse(PDF, DAY)["12"], [750, 1250, 1250])
 

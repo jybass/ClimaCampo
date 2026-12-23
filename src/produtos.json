@@ -1,0 +1,242 @@
+[
+  {
+    "key": "Alface Crespa DZ",
+    "name": "Alface crespa",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Abobora KG",
+    "name": "Abóbora",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Abobrinha Italiana KG",
+    "name": "Abobrinha italiana",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Beterraba KG",
+    "name": "Beterraba",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Cebola Nacional KG",
+    "name": "Cebola nacional",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Cenoura KG",
+    "name": "Cenoura",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Laranja Suco KG",
+    "name": "Laranja suco",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Mandioca KG",
+    "name": "Mandioca",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Milho Verde(3UN) BDJ",
+    "name": "Milho verde",
+    "group": "Hortaliças",
+    "unit": "bandeja de 3"
+  },
+  {
+    "key": "Morango KG",
+    "name": "Morango",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Pepino Salada KG",
+    "name": "Pepino salada",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Repolho Verde KG",
+    "name": "Repolho verde",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Tomate Gaucho KG",
+    "name": "Tomate gaúcho",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Tomate Italiano KG",
+    "name": "Tomate italiano",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Tomate Longa Vida KG",
+    "name": "Tomate longa vida",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Batata Branca KG",
+    "name": "Batata branca",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Batata Doce KG",
+    "name": "Batata-doce",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Brocolis DZ",
+    "name": "Brócolis",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Alho Nacional KG",
+    "name": "Alho nacional",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Couve Flor DZ",
+    "name": "Couve-flor",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Couve Manteiga DZ",
+    "name": "Couve-manteiga",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Pimentao Verde KG",
+    "name": "Pimentão verde",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Berinjela KG",
+    "name": "Berinjela",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Vagem KG",
+    "name": "Vagem",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Chuchu KG",
+    "name": "Chuchu",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Rucula DZ",
+    "name": "Rúcula",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Espinafre DZ",
+    "name": "Espinafre",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Tempero Verde DZ",
+    "name": "Tempero verde",
+    "group": "Hortaliças",
+    "unit": "dúzia"
+  },
+  {
+    "key": "Rabanete KG",
+    "name": "Rabanete",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Moranga Cabotia KG",
+    "name": "Moranga cabotiá",
+    "group": "Hortaliças",
+    "unit": "kg"
+  },
+  {
+    "key": "Banana Caturra / Nanica KG",
+    "name": "Banana caturra (nanica)",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Maca Gala Nacional KG",
+    "name": "Maçã gala nacional",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Pessego Nacional KG",
+    "name": "Pêssego nacional",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Uva Comum de Mesa KG",
+    "name": "Uva comum de mesa",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Melancia KG",
+    "name": "Melancia",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Melao Comum (Gaucho) KG",
+    "name": "Melão gaúcho",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Ameixa Nacional KG",
+    "name": "Ameixa nacional",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Limao Taiti KG",
+    "name": "Limão taiti",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Abacate Comum KG",
+    "name": "Abacate comum",
+    "group": "Frutas",
+    "unit": "kg"
+  },
+  {
+    "key": "Tangerina Outras KG",
+    "name": "Bergamota (outras tangerinas)",
+    "group": "Frutas",
+    "unit": "kg"
+  }
+]

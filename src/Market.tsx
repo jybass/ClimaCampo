@@ -1,23 +1,7 @@
 import { useState, useEffect } from "react";
 import seed from "./ceasa.json";
 type Row = { date: string; id: string; prices: Record<string, number[]> };
-const names = [
-  "Alface crespa",
-  "Abóbora",
-  "Abobrinha italiana",
-  "Beterraba",
-  "Cebola nacional",
-  "Cenoura",
-  "Laranja suco",
-  "Mandioca",
-  "Milho verde",
-  "Morango",
-  "Pepino salada",
-  "Repolho verde",
-  "Tomate gaúcho",
-  "Tomate italiano",
-  "Tomate longa vida",
-];
+import products from "./produtos.json";
 const money = (v: number) =>
   (v / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const date = (d: string) => d.split("-").reverse().join("/");
@@ -68,7 +52,7 @@ export default function Market() {
               /^\d{4}-\d\d-\d\d$/.test(r.date) &&
               (!i || r.date < data[i - 1].date) &&
               /^[\w-]+$/.test(r.id) &&
-              Object.keys(r.prices).length >= 12 &&
+              Object.keys(r.prices).length >= 30 &&
               Object.values(r.prices).every(
                 (a) =>
                   Array.isArray(a) &&
@@ -97,9 +81,16 @@ export default function Market() {
     };
   }, []);
   const latest = rows[0];
-  const matches = names
-    .map((name, i) => ({ name, i }))
-    .filter(({ name }) => clean(name).includes(clean(q)));
+  const [group, setGroup] = useState("Todos");
+  const matches = products
+    .map(({ name, unit, group }, i) => ({ name, unit, group, i }))
+    .filter((item) => group === "Todos" || item.group === group)
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
+    .filter(({ name }) =>
+      clean(name + " " + (name === "Mandioca" ? "aipim" : ""))
+        .replaceAll("-", " ")
+        .includes(clean(q.trim()).replaceAll("-", " ")),
+    );
   return (
     <>
       <h2>Hortifruti no atacado</h2>
@@ -130,8 +121,19 @@ export default function Market() {
           placeholder="Ex. tomate"
         />
       </label>
+      <label>
+        Grupo de produtos
+        <select value={group} onChange={(e) => setGroup(e.target.value)}>
+          <option>Todos</option>
+          <option>Hortaliças</option>
+          <option>Frutas</option>
+        </select>
+      </label>
+      <p aria-live="polite">
+        {matches.length} de {products.length} produtos
+      </p>
       <div className="agGrid market">
-        {matches.map(({ name, i }) => {
+        {matches.map(({ name, i, unit }) => {
           const list = rows.filter((r) => r.prices[i]);
           if (!list.length)
             return <article key={name}>{name} · Sem cotação</article>;
@@ -142,10 +144,7 @@ export default function Market() {
             <article key={name}>
               <b>{name}</b>
               <h2>
-                {money(value)}{" "}
-                <small>
-                  por {i === 0 ? "dúzia" : i === 8 ? "bandeja de 3" : "kg"}
-                </small>
+                {money(value)} <small>por {unit}</small>
               </h2>
               {current !== latest && (
                 <p>Última cotação em {date(current.date)}</p>
@@ -188,7 +187,7 @@ export default function Market() {
         })}
       </div>
       {!matches.length && (
-        <p>Produto fora desta seleção. Consulte o boletim completo.</p>
+        <p>Nenhum produto encontrado. Revise a busca ou o grupo selecionado.</p>
       )}
       <div className="agLinks">
         <a href={source(latest)}>Boletim original</a>

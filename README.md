@@ -71,7 +71,7 @@ A [versão pública](https://climacampo-passo-fundo.yuribasso1201.workers.dev) u
 
 A seção Minha produção inclui 11 fichas de nove culturas. As miniaturas originais do Wikimedia Commons estão em src/fotos. A autoria, licença e origem de cada imagem constam em src/creditos.json e em cada ficha. As fotos ilustram sintomas ou organismos, sem afirmar ocorrência na região.
 
-A área Minha produção reúne preços, alertas, pragas e doenças, solo e irrigação. Consulte as fontes indicadas em cada tela.
+Os alertas meteorológicos ficam no Início, junto à previsão de sete dias e ao link para os avisos oficiais do INMET. A área Minha produção reúne preços, pragas e doenças, solo e irrigação. Consulte as fontes indicadas em cada tela.
 
 Teste sem credenciais com Node 24, npm ci, npm test e npm run build:cloud. Para testar o painel local com histórico, siga as etapas de importação acima. O teste node scripts/qa-campo.mjs verifica as abas da produção com o servidor local ativo.
 

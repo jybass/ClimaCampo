@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { CloudLightning, Leaf, ShoppingBasket, Droplets } from "lucide-react";
+import { Leaf, ShoppingBasket, Droplets } from "lucide-react";
 import { num, format, local } from "./data";
 import Market from "./Market";
 const sections = [
   ["Preços", ShoppingBasket],
-  ["Alertas", CloudLightning],
   ["Pragas e doenças", Leaf],
   ["Solo e irrigação", Droplets],
 ] as const;
@@ -173,17 +172,13 @@ export default function Campo({
 }) {
   const [section, set] = useState<(typeof sections)[number][0]>("Preços");
   const { data, error } = useData(
-    section === "Alertas" || section === "Solo e irrigação"
+    section === "Solo e irrigação"
       ? "/api/forecast?lat=" + refPoint[0] + "&lon=" + refPoint[1]
       : "",
     cycle,
   );
   const d = data?.daily,
     c = data?.current;
-  const storms: number[] =
-    d?.weather_code
-      .map((v: number, j: number) => (v >= 95 ? j : -1))
-      .filter((x: number) => x >= 0) || [];
   return (
     <section>
       <h1>Minha produção</h1>
@@ -205,20 +200,6 @@ export default function Campo({
           <Pests />
         ) : (
           <>
-            {section === "Alertas" && (
-              <>
-                <h2>Avisos meteorológicos oficiais</h2>
-                <p>
-                  Consulte a área atingida, a gravidade e a validade no mapa do
-                  INMET.
-                </p>
-                <a className="primary" href="https://alertas2.inmet.gov.br/">
-                  Abrir avisos do INMET ↗
-                </a>
-                <hr />
-                <h2>Trovoadas na previsão</h2>
-              </>
-            )}
             <p>
               {area} · <a href="#inicio">Mudar no mapa inicial</a>
             </p>
@@ -233,77 +214,47 @@ export default function Campo({
                 {(error || data.stale || d.time[0] !== local()) && (
                   <p className="warning">Previsão desatualizada</p>
                 )}
-                {section === "Alertas" ? (
-                  <>
-                    <p>
-                      Sinal do modelo para os próximos sete dias. Consulte os
-                      avisos oficiais mesmo quando não houver trovoada prevista.
-                    </p>
-                    {storms.length ? (
-                      storms.map((j) => (
-                        <p key={j} className="warning">
-                          {d.time[j].split("-").reverse().join("/")} ·{" "}
-                          {d.weather_code[j] === 95
-                            ? "Possibilidade de trovoada"
-                            : "Trovoada com possibilidade de granizo"}{" "}
-                          · Vento máximo {num(d.wind_speed_10m_max[j])} km/h
-                        </p>
-                      ))
-                    ) : (
-                      <p>Sem indicação de trovoadas na previsão disponível.</p>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <h2>Solo e água</h2>
-                    <p>
-                      Estimativas regionais do modelo para{" "}
-                      {c?.time?.replace("T", " ")}. A umidade indica o volume de
-                      água por volume de solo.
-                    </p>
-                    <div className="agGrid">
-                      {[
-                        ["Umidade · 0 a 1 cm", c?.soil_moisture_0_to_1cm],
-                        ["Umidade · 3 a 9 cm", c?.soil_moisture_3_to_9cm],
-                        ["Temperatura · 6 cm", c?.soil_temperature_6cm],
-                      ].map(([s, v], j) => (
-                        <article key={s}>
-                          {s}
-                          <h2>
-                            {v == null
-                              ? "Sem dados"
-                              : j === 2
-                                ? num(v) + " °C"
-                                : num(v * 100) + "%"}
-                          </h2>
-                        </article>
-                      ))}
-                    </div>
-                    <p>
-                      Chuva prevista e evapotranspiração de referência (ET₀) por
-                      dia. A ET₀ estima a perda de água de uma superfície de
-                      referência e não determina quanto irrigar.
-                    </p>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Dia</th>
-                          <th>Chuva (mm)</th>
-                          <th>ET₀ (mm)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {d.time.map((t: string, j: number) => (
-                          <tr key={t}>
-                            <td>{t.slice(5).split("-").reverse().join("/")}</td>
-                            <td>{num(d.precipitation_sum[j])}</td>
-                            <td>{num(d.et0_fao_evapotranspiration?.[j])}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </>
-                )}
+                <div className="agGrid">
+                  {[
+                    ["Umidade · 0 a 1 cm", c?.soil_moisture_0_to_1cm],
+                    ["Umidade · 3 a 9 cm", c?.soil_moisture_3_to_9cm],
+                    ["Temperatura · 6 cm", c?.soil_temperature_6cm],
+                  ].map(([s, v], j) => (
+                    <article key={s}>
+                      {s}
+                      <h2>
+                        {v == null
+                          ? "Sem dados"
+                          : j === 2
+                            ? num(v) + " °C"
+                            : num(v * 100) + "%"}
+                      </h2>
+                    </article>
+                  ))}
+                </div>
+                <p>
+                  Chuva prevista e evapotranspiração de referência (ET₀) por
+                  dia. A ET₀ estima a perda de água de uma superfície de
+                  referência e não determina quanto irrigar.
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Dia</th>
+                      <th>Chuva (mm)</th>
+                      <th>ET₀ (mm)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.time.map((t: string, j: number) => (
+                      <tr key={t}>
+                        <td>{t.slice(5).split("-").reverse().join("/")}</td>
+                        <td>{num(d.precipitation_sum[j])}</td>
+                        <td>{num(d.et0_fao_evapotranspiration?.[j])}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
                 <p className="hint">
                   <a href="https://open-meteo.com/">Open-Meteo</a> · Consulta em{" "}
                   {format(data.t)}

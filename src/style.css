@@ -788,3 +788,15 @@ dialog.feedback {
   text-align: center;
   color: var(--muted);
 }
+.weatherAlerts {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.weatherAlerts a {
+  justify-self: start;
+  min-height: 40px;
+}
+.weatherAlerts .warning {
+  margin: 0;
+}

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Sunrise,
+  CloudLightning,
   MapPin,
   CalendarDays,
   Wind,
@@ -85,6 +86,64 @@ function useData(url: string, cycle: number) {
   }, [url, cycle]);
   return url === state.url ? state : {};
 }
+function Alerts({
+  daily,
+  stale = false,
+}: {
+  daily?: {
+    time: string[];
+    weather_code: number[];
+    wind_speed_10m_max: number[];
+  };
+  stale?: boolean;
+}) {
+  const storms = daily?.time.flatMap((day, i) => {
+    const code = daily.weather_code[i];
+    if (![95, 96, 99].includes(code)) return [];
+    const wind = daily.wind_speed_10m_max[i];
+    return [
+      <p className="warning" key={day}>
+        <strong>{date(day)}</strong> ·{" "}
+        {code === 95
+          ? "Possibilidade de trovoada"
+          : "Trovoada com possibilidade de granizo"}
+        {Number.isFinite(wind) && " · Vento máximo " + num(wind) + " km/h"}
+      </p>,
+    ];
+  });
+  return (
+    <section className="box weatherAlerts" aria-labelledby="alerts-title">
+      <h2 id="alerts-title">
+        <CloudLightning />
+        Alertas meteorológicos
+      </h2>
+      {!daily ? (
+        <p>
+          Sem previsão disponível no momento. Consulte os avisos oficiais do
+          INMET.
+        </p>
+      ) : stale ? (
+        <p className="warning">
+          Previsão desatualizada. Consulte os avisos atuais do INMET.
+        </p>
+      ) : storms?.length ? (
+        storms
+      ) : (
+        <p>
+          Sem indicação de trovoadas na previsão de 7 dias para a área
+          selecionada.
+        </p>
+      )}
+      <p>
+        Os avisos oficiais podem incluir outros riscos. Confira a área atingida,
+        a gravidade e o prazo de validade.
+      </p>
+      <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noreferrer">
+        Ver avisos oficiais do INMET ↗
+      </a>
+    </section>
+  );
+}
 function Forecast({
   refPoint,
   cycle,
@@ -102,10 +161,13 @@ function Forecast({
   const d = data?.daily;
   if (!d)
     return (
-      <div className="box" role="status">
-        {error ? "Previsão indisponível." : "Consultando a previsão…"}{" "}
-        {error && <button onClick={retry}>Tentar novamente</button>}
-      </div>
+      <>
+        <div className="box" role="status">
+          {error ? "Previsão indisponível." : "Consultando a previsão…"}{" "}
+          {error && <button onClick={retry}>Tentar novamente</button>}
+        </div>
+        <Alerts />
+      </>
     );
   const code = d.weather_code[k];
   return (
@@ -176,6 +238,10 @@ function Forecast({
         </a>{" "}
         · Consulta em {format(data.t)}
       </div>
+      <Alerts
+        daily={d}
+        stale={Boolean(data.stale || error || d.time[0] !== local())}
+      />
     </>
   );
 }

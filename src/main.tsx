@@ -3,6 +3,10 @@ import { createRoot } from "react-dom/client";
 import {
   Sunrise,
   CloudLightning,
+  CloudHail,
+  CloudOff,
+  Cloud,
+  ShieldAlert,
   MapPin,
   CalendarDays,
   Wind,
@@ -97,49 +101,86 @@ function Alerts({
   };
   stale?: boolean;
 }) {
-  const storms = daily?.time.flatMap((day, i) => {
-    const code = daily.weather_code[i];
-    if (![95, 96, 99].includes(code)) return [];
-    const wind = daily.wind_speed_10m_max[i];
-    return [
-      <p className="warning" key={day}>
-        <strong>{date(day)}</strong> ·{" "}
-        {code === 95
-          ? "Possibilidade de trovoada"
-          : "Trovoada com possibilidade de granizo"}
-        {Number.isFinite(wind) && " · Vento máximo " + num(wind) + " km/h"}
-      </p>,
-    ];
-  });
+  const storms = stale
+    ? []
+    : (daily?.time.flatMap((day, i) => {
+        const code = daily.weather_code[i];
+        return [95, 96, 99].includes(code)
+          ? [{ day, hail: code !== 95, wind: daily.wind_speed_10m_max[i] }]
+          : [];
+      }) ?? []);
+  const when = (day: string) =>
+    day === local() ? "hoje" : day.slice(5).split("-").reverse().join("/");
+  const first = storms[0];
+  const hail = storms.find((s) => s.hail);
+  const StatusIcon = !daily ? CloudOff : stale ? Clock : Cloud;
   return (
-    <section className="box weatherAlerts" aria-labelledby="alerts-title">
-      <h2 id="alerts-title">
-        <CloudLightning />
-        Alertas meteorológicos
-      </h2>
-      {!daily ? (
-        <p>
-          Sem previsão disponível no momento. Consulte os avisos oficiais do
-          INMET.
-        </p>
-      ) : stale ? (
-        <p className="warning">
-          Previsão desatualizada. Consulte os avisos atuais do INMET.
-        </p>
-      ) : storms?.length ? (
-        storms
-      ) : (
-        <p>
-          Sem indicação de trovoadas na previsão de 7 dias para a área
-          selecionada.
-        </p>
-      )}
-      <p>
-        Os avisos oficiais podem incluir outros riscos. Confira a área atingida,
-        a gravidade e o prazo de validade.
-      </p>
-      <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noreferrer">
-        Ver avisos oficiais do INMET ↗
+    <section className="weatherAlerts" aria-label="Alertas meteorológicos">
+      <details>
+        <summary>
+          <span className="riskSummary">
+            {first ? (
+              <>
+                <span>
+                  <CloudLightning size={19} aria-hidden="true" />
+                  Possível trovoada {when(first.day)}
+                </span>
+                {hail && (
+                  <span>
+                    <CloudHail size={19} aria-hidden="true" />
+                    Risco de granizo {when(hail.day)}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span>
+                <StatusIcon size={19} aria-hidden="true" />
+                {!daily
+                  ? "Previsão indisponível"
+                  : stale
+                    ? "Previsão desatualizada"
+                    : "Sem trovoadas previstas em 7 dias"}
+              </span>
+            )}
+          </span>
+          <ChevronDown size={17} aria-hidden="true" />
+        </summary>
+        <div className="alertList">
+          {storms.map(({ day, hail, wind }) => (
+            <div className="alertDay" key={day}>
+              <strong>{date(day)}</strong>
+              <span>
+                <CloudLightning size={17} aria-hidden="true" />
+                Possibilidade de raios e trovões
+              </span>
+              {hail && (
+                <span>
+                  <CloudHail size={17} aria-hidden="true" />
+                  Pode cair granizo
+                </span>
+              )}
+              {Number.isFinite(wind) && (
+                <span>
+                  <Wind size={17} aria-hidden="true" />
+                  Vento máximo previsto de {num(wind)} km/h
+                </span>
+              )}
+            </div>
+          ))}
+          <p>
+            Consulte os avisos oficiais do INMET para conferir outros riscos,
+            áreas atingidas e prazos de validade.
+          </p>
+        </div>
+      </details>
+      <a
+        href="https://alertas2.inmet.gov.br/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Ver avisos oficiais do INMET em outra aba"
+      >
+        <ShieldAlert size={16} aria-hidden="true" />
+        INMET ↗
       </a>
     </section>
   );

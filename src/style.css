@@ -789,14 +789,108 @@ dialog.feedback {
   color: var(--muted);
 }
 .weatherAlerts {
-  margin-top: 20px;
-  display: grid;
-  gap: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid #c9e0e6;
+  border-radius: 12px;
+  background: #edf6f8;
+  color: #164e60;
+  font-size: 14px;
+}
+.weatherAlerts details {
+  flex: 1;
+  min-width: 0;
+}
+.weatherAlerts summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.weatherAlerts summary::-webkit-details-marker {
+  display: none;
+}
+.weatherAlerts svg {
+  flex: none;
+}
+.weatherAlerts details[open] summary > svg {
+  transform: rotate(180deg);
 }
 .weatherAlerts a {
-  justify-self: start;
-  min-height: 40px;
+  min-height: 46px;
+  color: #145871;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.weatherAlerts .warning {
+.weatherAlerts .alertList p {
   margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid #c9e0e6;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #264d59;
+}
+@media (max-width: 600px) {
+  .weatherAlerts {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 5px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .weatherAlerts details {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .weatherAlerts summary {
+    padding-right: 84px;
+    gap: 5px;
+  }
+  .weatherAlerts a {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    z-index: 1;
+    font-size: 12px;
+  }
+}
+
+.weatherAlerts .riskSummary,
+.weatherAlerts .alertDay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  align-items: center;
+}
+.weatherAlerts .riskSummary span,
+.weatherAlerts .alertDay span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weatherAlerts .alertDay {
+  border-top: 1px solid #c9e0e6;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.weatherAlerts a {
+  gap: 3px;
+}
+.weatherAlerts summary > svg {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .weatherAlerts .alertDay strong {
+    width: 100%;
+  }
 }
